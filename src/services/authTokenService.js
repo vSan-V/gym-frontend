@@ -29,13 +29,8 @@ export async function restoreSession(loadUser) {
     return;
   }
 
-  const refreshToken = tokenStorage.getRefreshToken();
+  // We DON'T refresh here anymore.
+  // AuthContext will use refreshManager.
 
-  if (!refreshToken) {
-    throw new Error("No session found");
-  }
-
-  await refreshAccessToken();
-
-  await loadUser();
+  throw new Error("Access token missing");
 }

@@ -10,13 +10,22 @@ export const signup = async (userData) => {
   return response.data;
 };
 
-export const refreshToken = async (refreshToken) => {
-  const response = await api.post("/auth/refresh", {
-    refreshToken,
+export const verifyEmail = async (token) => {
+  const response = await api.get("/auth/verify-email", {
+    params: {
+      token,
+    },
   });
-
   return response.data;
 };
+
+// export const refreshToken = async (refreshToken) => {
+//   const response = await api.post("/auth/refresh", {
+//     refreshToken,
+//   });
+
+//   return response.data;
+// };
 
 export const logout = async () => {
   const response = await api.post("/auth/logout");

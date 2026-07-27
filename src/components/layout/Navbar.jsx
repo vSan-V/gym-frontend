@@ -6,13 +6,17 @@ function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
         <Link to="/" className="text-2xl font-bold text-blue-600">
-          HEALFIT
+          GymFlow
         </Link>
 
         {/* Navigation Links */}
         <div className="flex items-center gap-6">
           <Link to="/" className="text-gray-700 hover:text-blue-600">
             Home
+          </Link>
+
+          <Link to="/plans" className="text-gray-700 hover:text-blue-600">
+            Plans
           </Link>
 
           <Link to="/login" className="text-gray-700 hover:text-blue-600">

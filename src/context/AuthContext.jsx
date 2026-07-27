@@ -6,6 +6,7 @@ import {
 } from "../services/authService";
 import { restoreSession } from "../services/authTokenService";
 import { tokenStorage } from "../utils/tokenStorage";
+import { refreshToken } from "../services/tokenRefreshManager";
 
 const AuthContext = createContext();
 
@@ -30,8 +31,6 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       await logoutApi();
-    } catch (error) {
-      console.error(error);
     } finally {
       tokenStorage.clearTokens();
       setUser(null);
@@ -43,8 +42,13 @@ export function AuthProvider({ children }) {
       try {
         await restoreSession(loadUser);
       } catch (error) {
-        tokenStorage.clearTokens();
-        setUser(null);
+        try {
+          await refreshToken();
+          await loadUser();
+        } catch {
+          tokenStorage.clearTokens();
+          setUser(null);
+        }
       } finally {
         setLoading(false);
       }
