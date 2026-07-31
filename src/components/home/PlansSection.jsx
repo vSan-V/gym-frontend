@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 import { getPlans } from "../../services/planService";
 import PlanCard from "./PlanCard";
+import { useNavigate } from "react-router-dom";
 
 function PlansSection() {
   const [plans, setPlans] = useState([]);
+
+  const navigate = useNavigate();
+
+  function handlePlanSelect(plan) {
+    navigate(`/signup?planId=${plan.id}`);
+  }
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -30,7 +37,7 @@ function PlansSection() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} />
+          <PlanCard key={plan.id} plan={plan} onSelect={handlePlanSelect} />
         ))}
       </div>
     </section>

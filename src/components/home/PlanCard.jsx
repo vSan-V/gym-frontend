@@ -1,7 +1,7 @@
-function PlanCard({ plan }) {
+function PlanCard({ plan, onSelect }) {
   return (
     <div className="flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <h3 className="text-2xl font-bold text-center text-gray-900">
+      <h3 className="text-center text-2xl font-bold text-gray-900">
         {plan.name}
       </h3>
 
@@ -15,7 +15,10 @@ function PlanCard({ plan }) {
         <li>✔ Modern Equipment</li>
       </ul>
 
-      <button className="mt-8 rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700">
+      <button
+        onClick={() => onSelect(plan)}
+        className="mt-8 rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700"
+      >
         Join Now
       </button>
     </div>
