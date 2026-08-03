@@ -132,7 +132,7 @@ export default function SignupPage() {
         <p className="mt-6 text-center text-sm text-gray-600">
           Already have an account?{" "}
           <Link
-            to="/login"
+            to={planId ? `/login?planId=${planId}` : "/login"}
             className="font-semibold text-blue-600 hover:underline"
           >
             Login

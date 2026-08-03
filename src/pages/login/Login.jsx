@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -12,6 +12,10 @@ import AuthButton from "../../components/auth/AuthButton";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+
+  const [searchParams] = useSearchParams();
+
+  const planId = searchParams.get("planId");
 
   const { login } = useAuth();
 
@@ -37,6 +41,10 @@ export default function LoginPage() {
     setError("");
 
     try {
+      if (planId) {
+        localStorage.setItem("selectedPlan", planId);
+      }
+
       await login(formData);
 
       const selectedPlan = localStorage.getItem("selectedPlan");

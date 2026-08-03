@@ -64,6 +64,7 @@ export function AuthProvider({ children }) {
         loading,
         login,
         logout,
+        loadUser,
         isAuthenticated: !!user,
       }}
     >

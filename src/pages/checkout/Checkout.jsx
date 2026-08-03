@@ -11,7 +11,7 @@ export default function Checkout() {
       const planId = localStorage.getItem("selectedPlan");
 
       if (!planId) {
-        navigate("/login");
+        navigate("/dashboard");
         return;
       }
 
@@ -21,7 +21,10 @@ export default function Checkout() {
         window.location.href = response.checkoutUrl;
       } catch (err) {
         console.error(err);
-        navigate("/login");
+
+        alert(err.response?.data?.message || "Unable to start checkout.");
+
+        navigate("/dashboard");
       }
     }
 
