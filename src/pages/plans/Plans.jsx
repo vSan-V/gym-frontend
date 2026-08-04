@@ -3,9 +3,11 @@ import { useNavigate } from "react-router-dom";
 
 import PlanCard from "../../components/home/PlanCard";
 import { getPlans } from "../../services/planService";
+import { useAuth } from "../../context/AuthContext";
 
 function Plans() {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
   const [plans, setPlans] = useState([]);
 
@@ -19,7 +21,13 @@ function Plans() {
   }
 
   function handlePlanSelect(plan) {
-    navigate(`/signup?planCode=${plan.providerPlanId}`);
+    localStorage.setItem("selectedPlan", plan.id);
+
+    if (isAuthenticated) {
+      navigate("/checkout");
+    } else {
+      navigate(`/signup?planId=${plan.id}`);
+    }
   }
 
   return (

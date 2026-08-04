@@ -1,16 +1,15 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import { useAuth } from "../../context/AuthContext";
 import { getPlans } from "../../services/planService";
 import PlanCard from "./PlanCard";
-import { useNavigate } from "react-router-dom";
 
 function PlansSection() {
   const [plans, setPlans] = useState([]);
 
   const navigate = useNavigate();
-
-  function handlePlanSelect(plan) {
-    navigate(`/signup?planId=${plan.id}`);
-  }
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -25,8 +24,18 @@ function PlansSection() {
     fetchPlans();
   }, []);
 
+  function handlePlanSelect(plan) {
+    localStorage.setItem("selectedPlan", plan.id);
+
+    if (isAuthenticated) {
+      navigate("/checkout");
+    } else {
+      navigate(`/signup?planId=${plan.id}`);
+    }
+  }
+
   return (
-    <section className="px-6 py-16 bg-white">
+    <section className="bg-white px-6 py-16">
       <div className="mb-12 text-center">
         <h2 className="text-4xl font-bold text-gray-900">Membership Plans</h2>
 
